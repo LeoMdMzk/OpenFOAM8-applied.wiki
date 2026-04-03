@@ -197,4 +197,16 @@ Once the simulation is finished, a picture like this can be obtained from Paravi
 
 <img src="https://github.com/LeoMdMzk/OpenFOAM8-applied/blob/main/images/ExternalBridge/ExternalBridge_SolutionContourP.png" width="700">
 
+To postprocess the force coefficients, the system/forceCoeffs file is set up with the appropriate parameters. For this case where the drag and lift are dominated by the pressure, the area of reference $A_{ref}$ is the transversal area projected in the direction of the flux (for other cases where the forces are dominated by friction or viscous effects, the reference area is the area parallel to the direction of the flow).
+
+```cpp
+forceCoeffs
+{
+    ...
+    lRef            $bridgeChord;        // see cadModel -> Bridge width approx 30 m
+    Aref            $projectedArea;        // see cadModel -> Bridge face area ~ height * span = 9.4 * 1
+    ...
+}
+```
+
 The force coefficient for this case is (at its maximum absolute value) 1.41 for drag and 1.43 for lift.
