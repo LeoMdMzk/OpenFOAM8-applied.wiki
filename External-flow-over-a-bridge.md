@@ -1,3 +1,6 @@
+The files to run this projects can be found in
+[this repository](https://github.com/LeoMdMzk/OpenFOAM8-applied/tree/main/externalBridge)
+
 # Meshing
 The meshing process in this case is driven by these applications:
 - BlockMesh
