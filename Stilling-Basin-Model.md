@@ -305,9 +305,12 @@ As we can see, the discharge reached the equilibrium point at t=15 approximately
 
 <img src="https://github.com/LeoMdMzk/OpenFOAM8-applied/blob/main/images/StillingBasin/StillingBasin_discharge.png" width="600"> 
 
+
 At this point, the flow field looks like this:
 
 <img src="https://github.com/LeoMdMzk/OpenFOAM8-applied/blob/main/images/StillingBasin/StillingBasin_UalphaResult.png" width="600"> 
+
+_This picture was made in paraview (paraFoam) with the calculator, by multiplying the U vector field by the alpha.water scalar field._
 
 # Conclusions
 
