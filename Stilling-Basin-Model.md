@@ -127,6 +127,12 @@ The overall process can be executed at once by writing on the terminal:
 
 Try this only when you understanded the meshing process
 
+# Boundary conditions
+
+The most difficult boundary condition is the outlet. Oftentimes the outlet condition downstream a stilling basin is in subcritical regime, however the zeroGradient condition is closer to a critical regime. To overcome this problem a codedMixed condition with the following reasoning.
+
+...
+
 # Initial conditions
 
 ## Setfields
@@ -134,8 +140,22 @@ Try this only when you understanded the meshing process
 In system/setFieldsDict some regions are imposed where alpha.water is set to 1.
 
 ## potentialFoam
-Although it is not necessary to impose a velocity field, for this case is gravity-driven, it is better to have a good initial condition. The potentialFoam utility allow us to impose a potential solution as the initial condition. 
+Although it is not necessary to impose a velocity field, for this case is gravity-driven, it is better to have a good initial condition for the velocity U. The potentialFoam utility allows us to impose a potential solution as the initial condition for U. However it cannot work with our custom boundary conditions variableHeightFlowRateInletVelocity or codedMixed. That is why some commands have to be executed to transform those BCs into fixedValue (inlet) and zeroGradient (outlet), execute potentialFoam, and then convert back those BCs into the desired ones.
 
+```bash
+cp 0/U.org 0/U
+foamDictionary 0/U -entry "boundaryField.inlet"  -set "{ type fixedValue;  value uniform (8 0 0); }"
+foamDictionary 0/U -entry "boundaryField.outlet"  -set "{ type zeroGradient; }"
+rm -r log.potentialFoam
+runApplication potentialFoam
+
+foamDictionary 0/U \
+  -entry "boundaryField.inlet" \
+  -set "{ type variableHeightFlowRateInletVelocity; flowRate 25; alpha alpha.water; value uniform (0 0 0); }"
+foamDictionary 0/U \
+  -entry "boundaryField.outlet" \
+  -set "{ type codedMixed; #include \"include/outletU\"; }"
+```
 
 ## Other variables
 The initial conditions for k, epsilon have been directly taken from the weirOverflow tutorial (further analysis is needed).
@@ -201,17 +221,5 @@ relaxationFactors
 Once the simulation is finished, a picture like this can be obtained from Paraview. It shows clearly the separation zones, recirculation and eddies which contribute to the drag and lift forces. 
 
 <img src="https://github.com/LeoMdMzk/OpenFOAM8-applied/blob/main/images/ExternalBridge/ExternalBridge_SolutionContourP.png" width="700">
-
-To postprocess the force coefficients, the system/forceCoeffs file is set up with the appropriate parameters. For this case where the drag and lift are dominated by the pressure, the area of reference $A_{ref}$ is the transversal area projected in the direction of the flux (for other cases where the forces are dominated by friction or viscous effects, the reference area is the area parallel to the direction of the flow).
-
-```cpp
-forceCoeffs
-{
-    ...
-    lRef            $bridgeChord;        // see cadModel -> Bridge width approx 30 m
-    Aref            $projectedArea;        // see cadModel -> Bridge face area ~ height * span = 9.4 * 1
-    ...
-}
-```
 
 The force coefficient for this case is (at its maximum absolute value) 1.41 for drag and 1.43 for lift.
