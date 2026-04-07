@@ -309,11 +309,18 @@ At this point, the flow field looks like this:
 
 <img src="https://github.com/LeoMdMzk/OpenFOAM8-applied/blob/main/images/StillingBasin/StillingBasin_UalphaResult.png" width="600"> 
 
-# Next steps
+# Conclusions
+
+* The kEpsilon turbulence model was used with the PIMPLE algorithm to reproduce the flow in a stilling basin.
+* The solver was set up to improve stability.
+* An outlet boundary condition was imposed to force a water depth.
 
 # Next steps
 
 * Change the schemes in system/fvSchemes for more accurate schemes.
-* Refine the mesh to capture better the flow within the basin
+* Refine the mesh to capture better the flow within the basin.
+* Improve the boundary condition (e.g. parabolic profile).
 * Transition the model from 2D to 3D (we need computational resources).
+
+Feel free to reach out to me at _leomdmzk@gmail.com_.
 
