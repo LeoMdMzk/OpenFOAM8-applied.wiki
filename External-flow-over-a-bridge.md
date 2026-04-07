@@ -213,3 +213,5 @@ forceCoeffs
 ```
 
 The force coefficient for this case is (at its maximum absolute value) 1.41 for drag and 1.43 for lift.
+
+For more information and comments, feel free to reach out to me at _leomdmzk@gmail.com_.
